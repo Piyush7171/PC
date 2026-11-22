@@ -33,7 +33,11 @@ export default function JobDetail() {
     <PageWrapper>
       <div className="card">
         <h1>{job.title}</h1>
-        <p style={{ color: "var(--muted)" }}>{job.company?.companyName} · {job.location} · {job.type} · {job.salary}</p>
+        <p style={{ color: "var(--muted)" }}>
+          {job.company?.companyName} · {job.location} · {job.type}
+          {job.duration && <span style={{ margin: "0 4px", color: "var(--muted)" }}>• {job.duration}</span>}
+          {job.salary && <span style={{ margin: "0 4px", color: "var(--muted)" }}>• {job.salary}</span>}
+        </p>
         <p style={{ margin: "16px 0" }}>{job.description}</p>
         <div>{job.skills?.map((s) => <span key={s} className="badge approved" style={{ marginRight: 6 }}>{s}</span>)}</div>
       </div>

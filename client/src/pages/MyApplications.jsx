@@ -29,6 +29,10 @@ export default function MyApplications() {
     load();
   };
 
+  // Find the selected application object to check its approval status
+  const currentApp = apps.find(a => a.company?._id === chatWith?.id || a.company === chatWith?.id);
+  const isApproved = currentApp?.status === "approved";
+
   return (
     <PageWrapper>
       <h1 style={{ marginBottom: 18 }}>My Applications</h1>
@@ -55,7 +59,20 @@ export default function MyApplications() {
                     <button className="btn danger" onClick={() => withdraw(a._id)}>Withdraw</button>
                   </>
                 )}
-                <button className="btn secondary" onClick={() => setChatWith({ id: a.company._id, name: a.company.companyName || a.company.name })}>Chat</button>
+                
+                {/* Chat Button: Agar approved nahi hai toh click karne par warning de sakte hain ya disabled dikha sakte hain */}
+                <button 
+                  className={`btn secondary ${a.status !== 'approved' ? 'opacity-50' : ''}`} 
+                  onClick={() => {
+                    if (a.status !== "approved") {
+                      toast.error("You can only chat once the company approves your application.");
+                      return;
+                    }
+                    setChatWith({ id: a.company._id, name: a.company.companyName || a.company.name });
+                  }}
+                >
+                  Chat {a.status !== 'approved' && '🔒'}
+                </button>
               </div>
             )}
           </div>
@@ -63,7 +80,15 @@ export default function MyApplications() {
         {apps.length === 0 && <p style={{ color: "var(--muted)" }}>You haven't applied to any jobs yet.</p>}
       </div>
 
-      {chatWith && <div style={{ marginTop: 24 }}><Chat otherId={chatWith.id} otherName={chatWith.name} /></div>}
+      {chatWith && (
+        <div style={{ marginTop: 24 }}>
+          <Chat 
+            otherId={chatWith.id} 
+            otherName={chatWith.name} 
+            isApproved={isApproved} 
+          />
+        </div>
+      )}
     </PageWrapper>
   );
 }
