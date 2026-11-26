@@ -57,7 +57,8 @@ export default function CompanyDashboard() {
   };
 
   const filterByType = (type) => {
-    setActiveTab(type === "jobs" ? "jobs" : "internships");
+    const tab = type === "Internship" ? "internships" : "jobs";
+    setActiveTab(tab);
     setForm({ ...blank, type });
     setEditId(null);
   };
@@ -70,14 +71,14 @@ export default function CompanyDashboard() {
       <div style={{ display: "flex", gap: 8, marginBottom: 16, flexWrap: "wrap" }}>
         <button
           className={activeTab === "jobs" ? "btn" : "btn secondary"}
-          onClick={() => filterByType("jobs")}
+          onClick={() => filterByType("Full-time")}
           style={{ textTransform: "capitalize" }}
         >
           Job Postings
         </button>
         <button
           className={activeTab === "internships" ? "btn" : "btn secondary"}
-          onClick={() => filterByType("internship")}
+          onClick={() => filterByType("Internship")}
           style={{ textTransform: "capitalize" }}
         >
           Internships
